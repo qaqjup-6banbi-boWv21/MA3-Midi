@@ -1,0 +1,23 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [macos-14, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install PySide6 python-rtmidi pyinstaller
+      - run: python build.py
+      - if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/MA3MidiMapper.app MA3MidiMapper-Mac.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MA3MidiMapper-${{ runner.os }}
+          path: |
+            MA3MidiMapper-Mac.zip
+            dist/MA3MidiMapper.exe
