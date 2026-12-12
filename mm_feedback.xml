@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.0.0.0">
+  <Plugin Name="MM Feedback">
+    <ComponentLua FileName="mm_feedback.lua"/>
+  </Plugin>
+</GMA3>
